@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: pytest (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Instalar paquete y dependencias de desarrollo
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Revisar estilo con ruff
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Revisar tipos con mypy
+        run: mypy
+
+      - name: Ejecutar pruebas con cobertura
+        run: pytest -v --cov --cov-report=term-missing
+
+      - name: Verificar el CLI
+        run: |
+          mx-validate --version
+          mx-validate rfc XAXX010101000 XEXX010101000
+          mx-validate clabe 012180000000000002 --json
+          python -m mx_fiscal_validators cp 06600
+
+      - name: Construir sdist y wheel
+        run: python -m build
+
+      - name: Revisar los artefactos con twine
+        run: twine check dist/*

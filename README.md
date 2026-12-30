@@ -187,3 +187,16 @@ Dependency-free Python library and CLI (Python 3.9+) for offline validation of M
 pip install mx-fiscal-validators
 mx-validate rfc XAXX010101000 --json
 ```
+
+
+---
+
+## Soporte e implementación empresarial
+
+¿Necesitas integrar esta utilidad con tu ERP, flujos de facturación, tableros ejecutivos o automatizaciones internas?
+
+En **Carlos Anaya Ruiz · Consultoría de Software** diseñamos e implementamos integraciones a la medida, portales B2B y automatizaciones en Python e inteligencia artificial para empresas en México y Norteamérica.
+
+- Sitio oficial: [carlosanayaruiz.com](https://www.carlosanayaruiz.com)
+- Diagnóstico de automatización: [carlosanayaruiz.com/es/diagnostico](https://www.carlosanayaruiz.com/es/diagnostico)
+- Programa de aliados técnicos: [carlosanayaruiz.com/es/aliados](https://www.carlosanayaruiz.com/es/aliados)
